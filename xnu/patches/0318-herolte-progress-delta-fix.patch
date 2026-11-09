@@ -1,0 +1,11 @@
+--- a/pexpert/arm/pe_init.c
++++ b/pexpert/arm/pe_init.c
+@@ -311,7 +311,7 @@
+ 		assert(*delta >= 0);
+ 		while (((unsigned)(*delta + image_size)) >= (display_size / 2)) {
+ 			*delta -= 50 * scale;
+-			assert(*delta >= 0);
++                    if (*delta < 0) { *delta = 0; break; }
+ 		}
+ 		*delta *= flip;
+ 
